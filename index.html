@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PageVoice: snap pages, hear them read</title>
+  <meta name="description" content="Take photos of book or document pages and have them read aloud." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="28" height="28" />
+      <span>PageVoice</span>
+    </div>
+    <button id="newSessionBtn" class="ghost small" type="button" hidden>Start over</button>
+  </header>
+
+  <main>
+    <!-- STEP 1: pages -->
+    <section id="pagesSection" class="card">
+      <h1>Snap your pages, then listen</h1>
+      <p class="muted">Add up to 20 photos of book or document pages. They are read in the order shown below. Nothing is uploaded: all text recognition runs on your device.</p>
+
+      <div class="add-row">
+        <label class="btn primary">
+          <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden />
+          <span aria-hidden="true">📷</span> Take photo
+        </label>
+        <label class="btn">
+          <input id="fileInput" type="file" accept="image/*" multiple hidden />
+          <span aria-hidden="true">🖼️</span> Choose photos
+        </label>
+      </div>
+
+      <div id="dropZone" class="drop-zone">or drop images here</div>
+
+      <p id="pageCount" class="muted small-text"></p>
+      <ol id="thumbs" class="thumbs"></ol>
+
+      <div id="ocrProgress" class="progress" hidden>
+        <div class="progress-label" id="ocrLabel">Preparing…</div>
+        <div class="bar"><div id="ocrBar"></div></div>
+      </div>
+
+      <button id="readBtn" class="btn primary wide" type="button" disabled>Read pages aloud</button>
+    </section>
+
+    <!-- STEP 2: reader -->
+    <section id="readerSection" hidden>
+      <div class="reader-tools">
+        <button id="backBtn" class="ghost small" type="button">← Pages</button>
+        <div class="spacer"></div>
+        <button id="editBtn" class="ghost small" type="button">Fix text</button>
+      </div>
+      <article id="reader" class="reader" aria-live="off"></article>
+      <div id="editor" class="editor" hidden></div>
+    </section>
+  </main>
+
+  <!-- Player bar -->
+  <div id="player" class="player" hidden>
+    <div class="voices" id="voiceChips" role="radiogroup" aria-label="Voice"></div>
+    <div class="player-row">
+      <button id="prevBtn" class="icon-btn" type="button" aria-label="Previous sentence">⏮</button>
+      <button id="playBtn" class="play-btn" type="button" aria-label="Play">▶</button>
+      <button id="nextBtn" class="icon-btn" type="button" aria-label="Next sentence">⏭</button>
+      <div class="speed">
+        <label for="rate">Speed <output id="rateOut">1.0×</output></label>
+        <input id="rate" type="range" min="0.5" max="3" step="0.1" value="1" />
+      </div>
+    </div>
+    <div class="player-meta">
+      <span id="position" class="muted small-text"></span>
+      <details class="more-voices">
+        <summary>All voices</summary>
+        <select id="voiceSelect" aria-label="All voices"></select>
+      </details>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
