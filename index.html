@@ -24,7 +24,7 @@
     <!-- STEP 1: pages -->
     <section id="pagesSection" class="card">
       <h1>Snap your pages, then listen</h1>
-      <p class="muted">Add up to 20 photos of book or document pages. They are read in the order shown below. Nothing is uploaded: all text recognition runs on your device.</p>
+      <p class="muted">Add up to 20 photos of book or document pages. They are read in the order shown below. Text recognition runs on your device. Tip: shoot straight on, in good light, with the page filling the frame.</p>
 
       <div class="add-row">
         <label class="btn primary">
@@ -46,6 +46,11 @@
         <div class="progress-label" id="ocrLabel">Preparing…</div>
         <div class="bar"><div id="ocrBar"></div></div>
       </div>
+
+      <label id="cloudRow" class="cloud-row" hidden>
+        <input id="cloudToggle" type="checkbox" />
+        <span><strong>High-accuracy mode</strong><br /><span class="muted small-text">Sends photos to a cloud text-recognition service. Best for photos with shadows, curves or small print.</span></span>
+      </label>
 
       <button id="readBtn" class="btn primary wide" type="button" disabled>Read pages aloud</button>
     </section>

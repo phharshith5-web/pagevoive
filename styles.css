@@ -172,3 +172,9 @@ h1 { font-size: 1.35rem; margin: 0 0 6px; }
   background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px;
   font-size: .9rem; max-width: 90vw; box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
 }
+
+.cloud-row {
+  display: flex; gap: 10px; align-items: flex-start; margin-top: 14px;
+  padding: 12px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer;
+}
+.cloud-row input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); }
